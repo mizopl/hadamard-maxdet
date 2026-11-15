@@ -43,6 +43,33 @@ python3 verify.py --corrupt               # Adversarial 1-entry mutation self-te
 - **Machine-Readable Tables (full unrounded integers & BibTeX):** [`catalog/hadamard_maxdet_n1_to_120.csv`](catalog/hadamard_maxdet_n1_to_120.csv) · [`catalog/hadamard_maxdet_n1_to_120.json`](catalog/hadamard_maxdet_n1_to_120.json) · [`catalog/new_records.json`](catalog/new_records.json) · [`catalog/references.bib`](catalog/references.bib)
 - **For AI Agents & Crawlers:** [`AGENTS.md`](AGENTS.md) · [`llms.txt`](llms.txt)
 
+### In Plain Language & Scope
+
+Imagine weighing $n$ objects simultaneously on a two-pan balance (`+1` = left pan, `-1` = right pan) or multiplexing $n$ optical channels through a binary $\pm 1$ mask: **maximizing the determinant $|\det X|$ of an $n \times n$ matrix of $+1$s and $-1$s makes the $n$ combined measurements as mutually independent as discrete switches allow**, minimizing reconstruction noise. When $n$ is a multiple of 4, Hadamard matrices achieve exact orthogonality ($R(n) = 1$); when $n \equiv 1, 2, 3 \pmod 4$, exact orthogonality is arithmetically impossible and 50 orders in $1 \le n \le 120$ remain open.
+
+- **Scope & Limitations First:** On the 50 open orders (`status == "OPEN"`), the 8 improved $n \equiv 1 \pmod 4$ matrices (`n = 81, 89, 93, 97, 101, 105, 109, 117`) and 42 literature/tied witnesses certify **explicit constructive lower bounds** in exact arbitrary-precision Bareiss integer arithmetic, not global optimality proofs over all $2^{n^2}$ matrices (proven optimality holds on the 70 closed orders marked `PROVEN_OPTIMAL`, plus restricted cyclotomic `CP-SAT INFEASIBLE` subclasses documented below).
+- **Central File (`Start Here`):** [`catalog/hadamard_maxdet_n1_to_120.json`](catalog/hadamard_maxdet_n1_to_120.json) — the unified 120-order machine-readable catalog pairing exact unrounded integer determinants, Barba/Ehlich/Wojtas upper-bound ratios, provenance, and explicit `matrices/` paths (verified end-to-end by [`verify.py`](verify.py)).
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_constellation_dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_constellation_light.svg">
+    <img alt="Hadamard MaxDet constellation and central file catalog/hadamard_maxdet_n1_to_120.json" src="./assets/we_star_constellation_light.svg" width="560">
+  </picture>
+  <br>
+  <sub><b>Knowledge Constellation &amp; Central File:</b> <code>catalog/hadamard_maxdet_n1_to_120.json</code> pinpointed inside the 4,078-node <code>we*</code> research galaxy (<a href="./assets/we_star_constellation_dark.svg">dark</a> · <a href="./assets/we_star_constellation_light.svg">light</a>).</sub>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_tree_teaser_dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_tree_teaser_light.svg">
+    <img alt="Hadamard MaxDet reasoning-tree branch close-up" src="./assets/we_star_tree_teaser_light.svg" width="860">
+  </picture>
+  <br>
+  <sub><b>Epistemic Bet-Tree Branch (Excerpt):</b> close-up of our 18-node <code>Hadamard MaxDet</code> bough — <code>9✓</code> verified constructive &amp; structural steps, <code>2✗</code> falsified ansatzes pruned early, and <code>2↩</code> pivots from frozen symmetric borders to asymmetric Goethals–Seidel &amp; coupled rank-2 unfreezing (<a href="./assets/we_star_tree_teaser_dark.svg">dark</a> · <a href="./assets/we_star_tree_teaser_light.svg">light</a>).</sub>
+</p>
+
 ---
 
 ## 1. New Constructive Records (`we*`, Nov 2026 — 8 Orders Improved)
@@ -477,4 +504,4 @@ Machine-readable BibTeX entries for all references below are provided in [`catal
 
 ---
 
-<sub>Engineered and verified by **we\*** (`PROOFER v20` powered by Gemini + `@mizopl`) · Released under the [MIT License](LICENSE).</sub>
+<sub>Engineered and verified by **we\*** (`PROOFER` powered by Gemini + `@mizopl`) · Released under the [MIT License](LICENSE).</sub>
