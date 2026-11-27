@@ -11,6 +11,7 @@ Welcome! This file provides a concise, machine-actionable orientation for autono
 - `catalog/new_records.json` — machine-readable certificates and `matrices/we_star_2026/nXXX.txt` witnesses for the Nov 2026 constructive records.
 - `matrices/` — explicit $n \times n$ sign matrices (`+` for $+1$, `-` for $-1$) for **50 / 50** open orders.
 - `verify.py` & `verifiers/` — zero-dependency exact verification suite (`determinant_and_bounds.py` Bareiss + rational bounds, `circulant_structure.py` exact $\mathbb{F}_2$ block-circulant classifier, `candidate_audit.py` external candidate & Gram-equivalence auditor, `admin_update_catalog.py` maintainer ingestion CLI).
+- `certificates/lean4_n051/` — standalone zero-Mathlib Lean 4.36.0 pure-kernel suite (`28` theorems, `0 sorryAx`, `0 native_decide`, `leanchecker` verified) proving `n = 51` prime-tower squeezes, non-square Ehlich/CW12 Gram obstructions, universal Hadamard minor 1-flip rigidity (`1275 / 1326 / 0` on all `H_52` minors), and `p`-adic impossibility of `5/5` non-Ehlich perturbed-clique Grams above `43.3411`.
 - `CONTRIBUTING.md` — contributor, template-reuse, and co-maintainer workflow.
 
 ---

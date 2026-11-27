@@ -214,6 +214,14 @@ def collect_tracked_files(repo_root: Path) -> List[Path]:
         for sub in sorted(mat_root.iterdir()):
             if sub.is_dir():
                 tracked.extend(sorted(sub.glob("*.txt")))
+    cert_root = repo_root / "certificates"
+    if cert_root.is_dir():
+        for p in sorted(cert_root.rglob("*")):
+            if not p.is_file():
+                continue
+            if ".lake" in p.parts or (p.name.startswith(".") and p.name != ".gitignore"):
+                continue
+            tracked.append(p)
     return tracked
 
 

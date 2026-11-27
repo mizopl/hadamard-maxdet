@@ -1,0 +1,9 @@
+name = "hadamard51_certs"
+version = "0.1.0"
+defaultTargets = ["Hadamard51", "Challenge"]
+
+[[lean_lib]]
+name = "Hadamard51"
+
+[[lean_lib]]
+name = "Challenge"

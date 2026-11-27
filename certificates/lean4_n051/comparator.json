@@ -1,0 +1,49 @@
+{
+  "schema": "lean4-tcb-audit-v1",
+  "project": "hadamard51_certs",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "enable_nanoda": true,
+  "tcb_statements_module": "Hadamard51.Statements",
+  "challenge_module": "Challenge",
+  "audit_module": "AuditAxioms",
+  "forbidden_axioms": [
+    "sorryAx",
+    "Lean.ofReduceBool",
+    "Lean.trustCompiler"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "target_theorems": [
+    "Hadamard51.PrimeTowers.tower_c2_empty",
+    "Hadamard51.PrimeTowers.tower_c1_ehlich_classification",
+    "Hadamard51.PrimeTowers.ehlich_s6_ub_cert",
+    "Hadamard51.PrimeTowers.barba_ub_cert",
+    "Hadamard51.PrimeTowers.ehlich_E4_not_square",
+    "Hadamard51.PrimeTowers.ehlich_E5_not_square",
+    "Hadamard51.PrimeTowers.ehlich_E6_not_square",
+    "Hadamard51.PrimeTowers.ehlich_E7_not_square",
+    "Hadamard51.PrimeTowers.cw12_target1_not_square",
+    "Hadamard51.PrimeTowers.cw12_target2_not_square",
+    "Hadamard51.PrimeTowers.cw12_target3_not_square",
+    "Hadamard51.PrimeTowers.cw12_target4_not_square",
+    "Hadamard51.PrimeTowers.hosi_psd_lt_incumbent",
+    "Hadamard51.LinearAlgebra.comm_of_right_inv",
+    "Hadamard51.LinearAlgebra.column_adj_eq_det",
+    "Hadamard51.LinearAlgebra.skew_quadForm_zero",
+    "Hadamard51.HadamardMinorTrap.hadamard_cols_orthogonal",
+    "Hadamard51.HadamardMinorTrap.minor_scaled_inv_right",
+    "Hadamard51.HadamardMinorTrap.minor_scaled_inv_left",
+    "Hadamard51.HadamardMinorTrap.minor_one_flip_factor_values",
+    "Hadamard51.HadamardMinorTrap.minor_no_improving_one_flip",
+    "Hadamard51.HadamardMinorTrap.minor_exact_flip_sum",
+    "Hadamard51.HadamardMinorTrap.h52_minor_exact_counts",
+    "Hadamard51.PadicColumnObstruction.hit1_impossible",
+    "Hadamard51.PadicColumnObstruction.hit2_impossible",
+    "Hadamard51.PadicColumnObstruction.hit3_impossible",
+    "Hadamard51.PadicColumnObstruction.hit4_impossible",
+    "Hadamard51.PadicColumnObstruction.hit5_impossible"
+  ]
+}

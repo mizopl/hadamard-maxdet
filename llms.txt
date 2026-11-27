@@ -15,7 +15,8 @@
 - [Maintainer Update CLI (`verifiers/admin_update_catalog.py`)](https://raw.githubusercontent.com/mizopl/hadamard-maxdet/main/verifiers/admin_update_catalog.py): Single-command record ingestion and `SHA256SUMS` refresh for co-maintainers.
 - [Contributor & Co-Maintainer Guide (`CONTRIBUTING.md`)](https://raw.githubusercontent.com/mizopl/hadamard-maxdet/main/CONTRIBUTING.md): Submission rules, template reuse, and editorial co-stewardship workflow.
 - [Agent Primer (`AGENTS.md`)](https://raw.githubusercontent.com/mizopl/hadamard-maxdet/main/AGENTS.md): Target map of the 50 open orders, exact bound formulas, floating-point pitfalls, and contribution protocol for autonomous AI agents.
-- [SHA-256 Integrity Manifest (`SHA256SUMS`)](https://raw.githubusercontent.com/mizopl/hadamard-maxdet/main/SHA256SUMS): Cryptographic digests of all catalog tables, scripts, and witness matrices.
+- [Order n = 51 Lean 4.36.0 Obstruction Suite (`certificates/lean4_n051/`)](https://github.com/mizopl/hadamard-maxdet/tree/main/certificates/lean4_n051): 28 zero-Mathlib pure-kernel theorems (`0 sorryAx`, `0 native_decide`, `leanchecker` verified) covering prime-tower squeezes, 8 non-square Ehlich/CW12 Grams, universal Hadamard minor 1-flip rigidity (`1275` neutral / `1326` decreasing / `0` improving on all `H_52` minors), and `p`-adic impossibility of all `5/5` non-Ehlich perturbed-clique Grams above `43.3411`.
+- [SHA-256 Integrity Manifest (`SHA256SUMS`)](https://raw.githubusercontent.com/mizopl/hadamard-maxdet/main/SHA256SUMS): Cryptographic digests of all catalog tables, scripts, Lean 4 certificate sources, and witness matrices.
 
 ## Primary External References & Benchmarks
 

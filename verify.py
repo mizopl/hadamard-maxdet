@@ -21,10 +21,12 @@ import argparse
 import csv
 import hashlib
 import json
+import re
 import sys
 import time
 from decimal import Decimal
 from pathlib import Path
+from typing import Tuple
 
 sys.dont_write_bytecode = True
 
@@ -43,6 +45,99 @@ from verifiers.determinant_and_bounds import (
     residue_bound_squared_exact,
     verify_matrix_rows_against_d_norm,
 )
+
+
+def verify_lean4_n051_suite(repo_root: Path) -> Tuple[bool, str]:
+    """Static & manifest parity audit for certificates/lean4_n051/ (zero-Mathlib Lean 4.36.0)."""
+    lean_dir = repo_root / "certificates" / "lean4_n051"
+    if not lean_dir.is_dir():
+        return True, "not present"
+
+    req_files = [
+        "lean-toolchain",
+        "lakefile.toml",
+        "lake-manifest.json",
+        "comparator.json",
+        "Hadamard51.lean",
+        "Challenge.lean",
+        "AuditAxioms.lean",
+        "Hadamard51/Statements.lean",
+        "Hadamard51/LinearAlgebra.lean",
+        "Hadamard51/PrimeTowers.lean",
+        "Hadamard51/HadamardMinorTrap.lean",
+        "Hadamard51/PadicColumnObstruction.lean",
+    ]
+    for rel in req_files:
+        if not (lean_dir / rel).is_file():
+            return False, f"Missing Lean 4 certificate file: certificates/lean4_n051/{rel}"
+
+    toolchain = (lean_dir / "lean-toolchain").read_text(encoding="utf-8").strip()
+    if toolchain != "leanprover/lean4:v4.36.0":
+        return False, f"Unexpected lean-toolchain: {toolchain!r}"
+
+    manifest = json.loads((lean_dir / "lake-manifest.json").read_text(encoding="utf-8"))
+    expected_manifest = {
+        "version": "1.3.0",
+        "packagesDir": ".lake/packages",
+        "packages": [],
+        "name": "hadamard51_certs",
+        "lakeDir": ".lake",
+        "fixedToolchain": False,
+    }
+    if manifest != expected_manifest:
+        return False, f"lake-manifest.json parity mismatch (zero-Mathlib manifest altered): {manifest}"
+
+    comp = json.loads((lean_dir / "comparator.json").read_text(encoding="utf-8"))
+    if comp.get("schema") != "lean4-tcb-audit-v1" or comp.get("project") != "hadamard51_certs":
+        return False, "comparator.json schema/project mismatch"
+    if comp.get("toolchain") != toolchain or comp.get("enable_nanoda") is not True:
+        return False, "comparator.json toolchain or enable_nanoda mismatch"
+    if (
+        comp.get("tcb_statements_module") != "Hadamard51.Statements"
+        or comp.get("challenge_module") != "Challenge"
+        or comp.get("audit_module") != "AuditAxioms"
+    ):
+        return False, "comparator.json module bindings mismatch"
+    if comp.get("forbidden_axioms") != ["sorryAx", "Lean.ofReduceBool", "Lean.trustCompiler"]:
+        return False, "comparator.json forbidden_axioms mismatch"
+    if comp.get("allowed_axioms") != ["propext", "Classical.choice", "Quot.sound"]:
+        return False, "comparator.json allowed_axioms mismatch"
+
+    targets = comp.get("target_theorems", [])
+    if not isinstance(targets, list) or len(targets) != 28 or len(set(targets)) != 28:
+        return False, f"comparator.json expected 28 unique target_theorems, got {len(targets)}"
+
+    audit_txt = (lean_dir / "AuditAxioms.lean").read_text(encoding="utf-8")
+    audit_thms = re.findall(r"^#print axioms\s+(\S+)\s*$", audit_txt, flags=re.MULTILINE)
+    if audit_thms != targets:
+        return False, "comparator.json target_theorems != AuditAxioms.lean #print axioms list"
+
+    for full_name in targets:
+        parts = full_name.split(".")
+        if len(parts) != 3 or parts[0] != "Hadamard51":
+            return False, f"Invalid target theorem path in comparator.json: {full_name}"
+        mod_file = lean_dir / "Hadamard51" / f"{parts[1]}.lean"
+        if not mod_file.is_file():
+            return False, f"Missing module for theorem {full_name}: {mod_file.name}"
+        mod_txt = mod_file.read_text(encoding="utf-8")
+        if not re.search(rf"^\s*theorem\s+{re.escape(parts[2])}\b", mod_txt, flags=re.MULTILINE):
+            return False, f"Theorem {parts[2]} not declared in {mod_file.name}"
+
+    stmt_txt = (lean_dir / "Hadamard51" / "Statements.lean").read_text(encoding="utf-8")
+    if re.search(r"^\s*import\s+", stmt_txt, flags=re.MULTILINE):
+        return False, "Hadamard51/Statements.lean TCB must have zero import lines"
+
+    for lean_file in sorted(lean_dir.rglob("*.lean")):
+        if ".lake" in lean_file.parts:
+            continue
+        raw = lean_file.read_text(encoding="utf-8")
+        stripped = re.sub(r"/-.*?-/", "", raw, flags=re.DOTALL)
+        stripped = re.sub(r"--[^\n]*", "", stripped)
+        for bad in (r"\bsorry\b", r"\badmit\b", r"\bnative_decide\b", r"^\s*axiom\s+"):
+            if re.search(bad, stripped, flags=re.MULTILINE):
+                return False, f"Forbidden token ({bad}) found in {lean_file.relative_to(repo_root)}"
+
+    return True, f"28/28 target theorems, zero-Mathlib manifest & clean-kernel TCB verified ({toolchain})"
 
 
 def run_verification(
@@ -221,6 +316,14 @@ def run_verification(
                 return 1
             checked += 1
         print(f"  [PASS] {checked}/{checked} file SHA-256 digests verified.")
+
+    if (repo_root / "certificates" / "lean4_n051").is_dir():
+        print("=== Verifying Order n = 51 Lean 4.36.0 Certificate Manifest & TCB Parity ===")
+        ok_lean, lean_msg = verify_lean4_n051_suite(repo_root)
+        if not ok_lean:
+            print(f"FAIL: {lean_msg}", file=sys.stderr)
+            return 1
+        print(f"  [PASS] {lean_msg}.")
 
     total_s = time.perf_counter() - t0
     print(f"\nALL CHECKS PASSED (120/120 catalog orders verified in {total_s:.2f}s).")

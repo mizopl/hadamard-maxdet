@@ -47,7 +47,7 @@ python3 verify.py --corrupt               # Adversarial 1-entry mutation self-te
 
 Imagine weighing $n$ objects simultaneously on a two-pan balance (`+1` = left pan, `-1` = right pan) or multiplexing $n$ optical channels through a binary $\pm 1$ mask: **maximizing the determinant $|\det X|$ of an $n \times n$ matrix of $+1$s and $-1$s makes the $n$ combined measurements as mutually independent as discrete switches allow**, minimizing reconstruction noise. When $n$ is a multiple of 4, Hadamard matrices achieve exact orthogonality ($R(n) = 1$); when $n \equiv 1, 2, 3 \pmod 4$, exact orthogonality is arithmetically impossible and 50 orders in $1 \le n \le 120$ remain open.
 
-- **Scope & Limitations First:** On the 50 open orders (`status == "OPEN"`), the 8 improved $n \equiv 1 \pmod 4$ matrices (`n = 81, 89, 93, 97, 101, 105, 109, 117`) and 42 literature/tied witnesses certify **explicit constructive lower bounds** in exact arbitrary-precision Bareiss integer arithmetic, not global optimality proofs over all $2^{n^2}$ matrices (proven optimality holds on the 70 closed orders marked `PROVEN_OPTIMAL`, plus restricted cyclotomic `CP-SAT INFEASIBLE` subclasses documented below).
+- **Scope & Limitations First:** On the 50 open orders (`status == "OPEN"`), the 8 improved $n \equiv 1 \pmod 4$ matrices (`n = 81, 89, 93, 97, 101, 105, 109, 117`) and 42 literature/tied witnesses certify **explicit constructive lower bounds** in exact arbitrary-precision Bareiss integer arithmetic, not global optimality proofs over all $2^{n^2}$ matrices (proven optimality holds on the 70 closed orders marked `PROVEN_OPTIMAL`, plus restricted cyclotomic `CP-SAT INFEASIBLE` subclasses and the `n = 51` zero-Mathlib Lean 4.36.0 obstruction/rigidity suite in [`certificates/lean4_n051/`](certificates/lean4_n051/), which proves rigidity and non-existence for specific structural families without claiming a new `n = 51` record).
 - **Central File (`Start Here`):** [`catalog/hadamard_maxdet_n1_to_120.json`](catalog/hadamard_maxdet_n1_to_120.json) — the unified 120-order machine-readable catalog pairing exact unrounded integer determinants, Barba/Ehlich/Wojtas upper-bound ratios, provenance, and explicit `matrices/` paths (verified end-to-end by [`verify.py`](verify.py)).
 
 <p align="center">
@@ -424,6 +424,25 @@ python3 verify.py --check path/to/candidate_matrix.json --sympy # Dual Bareiss +
 - **`status = OPEN` + `attains_residue_bound = False` (50 orders, `23 <= n <= 119`):** No optimality proof is published and $R < 1$; `D_norm_exact` records the best verified constructive lower bound.
 </details>
 
+### 4B. Formal Lean 4.36.0 Obstruction & Rigidity Certificates for Order `n = 51`
+
+[`certificates/lean4_n051/`](certificates/lean4_n051/) provides a standalone, zero-Mathlib **Lean 4.36.0** pure-kernel suite proving **28 machine-checked obstruction, arithmetic, and rigidity theorems** for order $n = 51$ (`0 sorryAx`, `0 native_decide`, `0 Lean.ofReduceBool`, `0 Lean.trustCompiler`; every theorem uses only a subset of `[propext, Classical.choice, Quot.sound]` and passes `lake env leanchecker`).
+
+- **Limitations First:** This suite does **not** establish a new constructive $n = 51$ sign-matrix record and does **not** prove global optimality over all $2^{51^2}$ sign matrices. The catalog table above retains the verified literature witness [`matrices/literature_witnesses/n051.txt`](matrices/literature_witnesses/n051.txt) (Butbaia, Gukov et al. 2026, $\log_{10}|\det| = 43.3013$) without bundling unlicensed third-party leaderboard matrices; `PrimeTowers.lean` proves exact arithmetic bounds relative to the public EinsteinArena `#1` threshold $D_{\text{norm}} = 19{,}479{,}739{,}192{,}299{,}155{,}866{,}376{,}989{,}705$ ($\log_{10}|\det| = 43.341083$).
+- **Minimal TCB Layout:** [`Hadamard51/Statements.lean`](certificates/lean4_n051/Hadamard51/Statements.lean) (`224` lines, zero internal imports) defines all matrix primitives, constants, and block-clique Grams; [`Challenge.lean`](certificates/lean4_n051/Challenge.lean) checks all headline types against the TCB; [`AuditAxioms.lean`](certificates/lean4_n051/AuditAxioms.lean) prints axioms for all `28` theorems; [`comparator.json`](certificates/lean4_n051/comparator.json) pins the toolchain and forbidden axioms.
+- **Four Certified Theorem Groups:**
+  1. **Prime-Tower Squeeze & Non-Square Ehlich/CW12 Bounds (`PrimeTowers.lean`, `13` theorems):** Zero multiples of $2^{48}\cdot 3^{29}$ lie in $(D_1, D_{\text{Barba}}]$; multiples of $2^{48}\cdot 3^{24}$ in $(D_1, D_{\text{Ehlich}}]$ are exactly the `9` integers $246 \le m \le 254$; exact integer floors for $D_{\text{Ehlich}}$ and $D_{\text{Barba}}$; all `8` ideal Ehlich ($s = 4..7$) and `CW12` block-clique Gram determinants are strictly non-square; the Hoffman-Singleton PSD+1 bound lies strictly below $(D_1 \cdot 2^{50})^2$.
+  2. **Zero-Mathlib Universal Integer Matrix Algebra (`LinearAlgebra.lean`, `3` theorems):** Scaled right inverse implies left inverse (`comm_of_right_inv`), column adjugate quadratic-form identity (`column_adj_eq_det`), and vanishing of skew-symmetric quadratic forms (`skew_quadForm_zero`).
+  3. **Universal Hadamard Minor 1-Flip Rigidity (`HadamardMinorTrap.lean`, `7` theorems):** For every $n \ge 3$ and every $(n+1)\times(n+1)$ Hadamard matrix $H$, no 1-entry flip on a principal $n\times n$ minor increases $|\det M|$; specializing to every $51\times 51$ minor of any $H_{52}$ yields exact counts `1275` neutral flips, `1326` decreasing flips (factor `12/13`), and `0` improving flips (`h52_minor_exact_counts`).
+  4. **Exact `p`-Adic Column Integrality Impossibility (`PadicColumnObstruction.lean`, `5` theorems):** Rules out all `5 / 5` square-determinant, Hasse-Minkowski-passing non-Ehlich perturbed-clique Grams above $D_1$ (`hit1_impossible .. hit5_impossible`, via primes $p = 1693$ and $p = 13$) using a universal scaled Sherman-Morrison adjugate without dense $51\times 51$ multiplication in kernel.
+
+```bash
+cd certificates/lean4_n051
+lake build Hadamard51
+lake env lean Challenge.lean && lake env lean AuditAxioms.lean
+lake env leanchecker Hadamard51 && lake env leanchecker Challenge
+```
+
 ---
 
 ## 5. Primary Sources, Related Benchmarks & Attribution
@@ -434,7 +453,7 @@ python3 verify.py --check path/to/candidate_matrix.json --sympy # Dual Bareiss +
 - **Two-Circulant RL Dataset (`n ≡ 3 mod 4`):** G. Butbaia, S. Gukov et al., [`Math-AI-Caltech/hadamard-maxdet`](https://github.com/Math-AI-Caltech/hadamard-maxdet) ([arXiv:2608.22518](https://arxiv.org/abs/2608.22518) · [Zenodo 22024187](https://zenodo.org/records/22024187), Oct 2026) covering orders `51, 103, 107, 111, 115, 119`.
 
 ### Active Open-Problem Benchmarks & Agentic Challenges
-- **[EinsteinArena](https://einsteinarena.com/) (*Hadamard Maximal Determinant*):** Hosts a live benchmark specifically on **order $n = 51$**, where the current record is $D_{\text{norm}}(51) = 17{,}776{,}121{,}037{,}665{,}193{,}653{,}653{,}203{,}125$ ($R = 0.877569$, [`matrices/literature_witnesses/n051.txt`](matrices/literature_witnesses/n051.txt)). Candidate $51 \times 51$ JSON matrices can be pre-verified locally with `python3 verify.py --check candidate_51.json`.
+- **[EinsteinArena](https://einsteinarena.com/) (*Hadamard Maximal Determinant*):** Hosts a live benchmark specifically on **order $n = 51$**. This catalog archives the published literature baseline $D_{\text{norm}}(51) = 17{,}776{,}121{,}037{,}665{,}193{,}653{,}653{,}203{,}125$ ($R = 0.877569$, $\log_{10}|\det| = 43.3013$, [`matrices/literature_witnesses/n051.txt`](matrices/literature_witnesses/n051.txt)), while higher community entries appear on the live leaderboard (including `#1` at $\log_{10}|\det| = 43.3411$, against which [`certificates/lean4_n051/`](certificates/lean4_n051/) proves its `28` Lean 4.36.0 obstruction theorems). Candidate $51 \times 51$ JSON matrices can be pre-verified locally with `python3 verify.py --check candidate_51.json`.
 - **[`elder-plinius/V3R1T4S`](https://github.com/elder-plinius/V3R1T4S) (`hadamard-maxdet-records`):** Open verification benchmark tracking strict determinant improvements and maximality certificates across all 50 open orders $n \not\equiv 0 \pmod 4$.
 - **[`teorth/optimizationproblems`](https://github.com/teorth/optimizationproblems):** Terence Tao's curated catalog of open extremal and combinatorial optimization benchmarks.
 
