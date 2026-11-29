@@ -1,0 +1,33 @@
+{
+  "title": "Hadamard Maximal Determinant Catalog (1 <= n <= 120) and New Constructive Records (v1.0.0)",
+  "upload_type": "dataset",
+  "description": "Unified, offline-verifiable catalog of maximal determinants of n x n {-1, +1} matrices across all orders 1 <= n <= 120 (OEIS A003432 / A003433), integrating historical records from W. P. Orrick's MaxDet archive and T. Rokicki's constructions with new constructive lower-bound improvements on n = 1 (mod 4) orders (including n = 105, 109, 117) and n = 51 Type 2 checks. All matrices are checked offline using exact integer Bareiss arithmetic via verify.py. Limitations first: constructive records certify exact lower bounds only and do not claim global optimality except where classical upper bounds match.",
+  "creators": [
+    {
+      "name": "we* (@mizopl)",
+      "affiliation": "Independent (https://github.com/mizopl/we-star)"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "Hadamard maximal determinant",
+    "OEIS A003432",
+    "OEIS A003433",
+    "combinatorial design",
+    "exact arithmetic",
+    "Bareiss determinant",
+    "reproducible mathematics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/mizopl/we-star",
+      "relation": "isPartOf",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/Math-AI-Caltech/hadamard-maxdet/issues/1",
+      "relation": "references",
+      "resource_type": "other"
+    }
+  ]
+}
