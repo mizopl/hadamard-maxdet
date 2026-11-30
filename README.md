@@ -94,3 +94,30 @@ lake env leanchecker Hadamard51 && lake env leanchecker Challenge
 - **Archives & references:** Orrick & Solomon [`MaxDet`](http://wayback.archive-it.org/219/20190316001107/http://www.indiana.edu/~maxdet/) · [OEIS A003432](https://oeis.org/A003432) / [A003433](https://oeis.org/A003433) · Browne et al. ([arXiv:2104.06756](https://arxiv.org/abs/2104.06756)) · Sloane's [Hadamard Library](http://neilsloane.com/hadamard/) · [`catalog/references.bib`](catalog/references.bib).
 - **Benchmarks:** [EinsteinArena](https://einsteinarena.com/) (`n = 51`) · [`Math-AI-Caltech/hadamard-maxdet`](https://github.com/Math-AI-Caltech/hadamard-maxdet) · [`elder-plinius/V3R1T4S`](https://github.com/elder-plinius/V3R1T4S) · [`teorth/optimizationproblems`](https://github.com/teorth/optimizationproblems).
 - **Docs & license:** [`AGENTS.md`](AGENTS.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`llms.txt`](llms.txt) · [`CITATION.cff`](CITATION.cff) · [`LICENSE`](LICENSE) (MIT).
+
+---
+
+<table>
+  <tr>
+    <td align="center" width="38%">
+      <a href="./assets/we_star_constellation_dark.svg">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_constellation_dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_constellation_light.svg">
+          <img alt="Obsidian vault constellation" src="./assets/we_star_constellation_light.svg" width="200">
+        </picture>
+      </a>
+    </td>
+    <td align="center" width="62%">
+      <a href="./assets/we_star_tree_teaser_dark.svg">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_tree_teaser_dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_tree_teaser_light.svg">
+          <img alt="we-star reasoning-tree excerpt" src="./assets/we_star_tree_teaser_light.svg" width="380">
+        </picture>
+      </a>
+    </td>
+  </tr>
+</table>
+
+<sub>Part of <a href="https://github.com/mizopl/we-star">mizopl/we-star</a>.</sub>
