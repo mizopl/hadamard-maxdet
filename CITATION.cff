@@ -2,11 +2,14 @@ cff-version: 1.2.0
 message: "If you reference these determinant records or catalog data, you can use the metadata below."
 type: dataset
 title: "Hadamard Maximal Determinant Catalog (1 <= n <= 120) and New Constructive Records"
+version: "1.0.0"
+date-released: "2026-11-29"
+doi: "10.5281/zenodo.24651231"
 authors:
-  - name: "we* (@mizopl)"
-    website: "https://github.com/mizopl"
+  - family-names: "mizopl"
+    alias: "we*"
+    orcid: "https://orcid.org/0009-0006-0288-4294"
+    affiliation: "Independent Researcher"
 repository-code: "https://github.com/mizopl/hadamard-maxdet"
 url: "https://github.com/mizopl/hadamard-maxdet"
 license: MIT
-version: "2.0.0"
-date-released: "2026-11-11"
