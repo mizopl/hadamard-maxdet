@@ -183,6 +183,7 @@ def update_readme_for_entry(
 
 def collect_tracked_files(repo_root: Path) -> List[Path]:
     root_docs = [
+        ".gitignore",
         ".zenodo.json",
         "README.md",
         "AGENTS.md",
