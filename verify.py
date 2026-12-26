@@ -214,7 +214,14 @@ def run_verification(
             n = int(tw["n"])
             claimed_d = int(tw["D_norm"])
             cat_d = int(entries[n - 1]["D_norm_exact"])
-            if claimed_d != cat_d:
+            if tw.get("superseded_in_catalog"):
+                if not (claimed_d < cat_d):
+                    print(
+                        f"FAIL: Superseded tied witness n={n} D_norm ({claimed_d}) not < catalog ({cat_d})!",
+                        file=sys.stderr,
+                    )
+                    return 1
+            elif claimed_d != cat_d:
                 print(f"FAIL: Tied witness n={n} D_norm ({claimed_d}) != catalog ({cat_d})!", file=sys.stderr)
                 return 1
             verify_matrix_rows_against_d_norm(n, tw["matrix_rows"], claimed_d, check_sympy=use_sympy)

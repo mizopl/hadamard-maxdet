@@ -4,7 +4,7 @@ Back to [README.md](../README.md).
 
 ## Hadamard-Inequivalent Matrices Attaining Existing Open Records (19 Non-Isomorphic Classes)
 
-<sub>These constructions attain the exact best-known determinant $D_{\text{norm}} = D_{\text{rec}}$ (and are therefore <b>not</b> counted among the 8 strict determinant improvements in <a href="../README.md"><code>README.md</code></a>), while establishing provably distinct Hadamard equivalence classes under signed row/column permutations and matrix transposition ($P_1 Y P_2$ and $P_1 Y^T P_2$). Full certificates in <a href="../catalog/tied_constructions.json"><code>catalog/tied_constructions.json</code></a>.</sub>
+<sub>These constructions attained the exact Nov 2026 best-known determinant $D_{\text{norm}} = D_{\text{rec}}$ (and are therefore <b>not</b> counted among the 8 strict Nov 2026 improvements in <a href="../README.md"><code>README.md</code></a>), while establishing provably distinct Hadamard equivalence classes under signed row/column permutations and matrix transposition ($P_1 Y P_2$ and $P_1 Y^T P_2$). Five orders (<code>51, 53, 55, 65, 73</code>) have since been strictly surpassed in the Dec 2026 community refresh (flagged <code>superseded_in_catalog: true</code> in <a href="../catalog/tied_constructions.json"><code>catalog/tied_constructions.json</code></a>).</sub>
 
 | n | Tied Record Holder | D<sub>norm</sub> | Witness | Invariant Proof (vs Y &amp; Y<sup>T</sup>) | Constructive Formula |
 | ---: | :--- | ---: | :---: | :--- | :--- |

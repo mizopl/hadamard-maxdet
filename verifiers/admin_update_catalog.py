@@ -183,6 +183,7 @@ def update_readme_for_entry(
 
 def collect_tracked_files(repo_root: Path) -> List[Path]:
     root_docs = [
+        ".zenodo.json",
         "README.md",
         "AGENTS.md",
         "CONTRIBUTING.md",
@@ -192,6 +193,9 @@ def collect_tracked_files(repo_root: Path) -> List[Path]:
         "verify.py",
     ]
     tracked: List[Path] = [repo_root / name for name in root_docs if (repo_root / name).is_file()]
+    docs_dir = repo_root / "docs"
+    if docs_dir.is_dir():
+        tracked.extend(sorted(docs_dir.glob("*.md")))
     ver_dir = repo_root / "verifiers"
     if ver_dir.is_dir():
         tracked.extend(sorted(ver_dir.glob("*.py")))
