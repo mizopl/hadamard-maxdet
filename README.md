@@ -118,27 +118,4 @@ lake env leanchecker Hadamard51 && lake env leanchecker Challenge
 
 ---
 
-<table>
-  <tr>
-    <td align="center" width="38%">
-      <a href="./assets/we_star_constellation_dark.svg">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_constellation_dark.svg">
-          <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_constellation_light.svg">
-          <img alt="Obsidian vault constellation" src="./assets/we_star_constellation_light.svg" width="200">
-        </picture>
-      </a>
-    </td>
-    <td align="center" width="62%">
-      <a href="./assets/we_star_tree_teaser_dark.svg">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_tree_teaser_dark.svg">
-          <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_tree_teaser_light.svg">
-          <img alt="we-star reasoning-tree excerpt" src="./assets/we_star_tree_teaser_light.svg" width="380">
-        </picture>
-      </a>
-    </td>
-  </tr>
-</table>
-
 <sub>Part of <a href="https://github.com/mizopl/we-star">mizopl/we-star</a>.</sub>
