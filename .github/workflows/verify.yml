@@ -1,0 +1,44 @@
+name: Verify Catalog & Mutation Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify SHA256SUMS integrity
+        run: sha256sum -c SHA256SUMS
+
+      - name: Run exact Bareiss determinant & catalog verifier
+        run: python3 -B verify.py
+
+      - name: Verify mutation gate (--corrupt must exit rc=1 with CORRUPT_TEST_CAUGHT)
+        run: |
+          set +e
+          OUT="$(python3 -B verify.py --corrupt 2>&1)"
+          RC=$?
+          set -e
+          printf '%s\n' "$OUT"
+          if [ "$RC" -ne 1 ]; then
+            echo "ERROR: expected --corrupt exit code 1, got $RC"
+            exit 1
+          fi
+          printf '%s\n' "$OUT" | grep -q "CORRUPT_TEST_CAUGHT"
+          echo "PASS: --corrupt rejected with rc=1 and CORRUPT_TEST_CAUGHT"
